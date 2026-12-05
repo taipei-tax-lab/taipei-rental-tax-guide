@@ -142,8 +142,8 @@
     panel.innerHTML = [
       '<div class="assistant-panel__character">',
       '  <picture>',
-      '    <source data-assistant-source srcset="./assets/images/assistant/assistant-idle.webp" type="image/webp">',
-      '    <img data-assistant-image src="./assets/images/assistant/assistant-idle.png" alt="租稅小幫手角色" width="400" height="656">',
+      '    <source data-assistant-source type="image/webp">',
+      '    <img data-assistant-image alt="租稅小幫手角色" width="400" height="656">',
       '  </picture>',
       '</div>',
       '<div class="assistant-panel__content">',
@@ -161,7 +161,7 @@
       var style = document.createElement("style");
       style.id = "assistant-panel-styles";
       style.textContent = [
-        ".assistant-panel{position:fixed;z-index:9998;display:flex;flex-direction:column;box-sizing:border-box;width:280px;overflow:hidden;border:1px solid rgba(17,73,79,.16);border-right:0;border-radius:22px 0 0 22px;background:var(--cream);color:var(--ink);box-shadow:-14px 18px 50px rgba(13,57,63,.18);visibility:hidden}",
+        ".assistant-panel{position:fixed;z-index:9998;display:flex;flex-direction:column;box-sizing:border-box;width:280px;overflow:hidden;border:1px solid rgba(17,73,79,.16);border-right:0;border-radius:22px 0 0 22px;background:var(--paper);color:var(--ink);box-shadow:-14px 18px 50px rgba(13,57,63,.18);visibility:hidden}",
         ".assistant-panel.is-visible{visibility:visible}",
         ".assistant-panel[hidden]{display:none}",
         ".assistant-panel__character{flex:1 1 auto;min-height:0;padding:18px 24px 0;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.92),transparent 54%),linear-gradient(160deg,rgba(239,247,243,.94),rgba(238,226,202,.75))}",
@@ -472,7 +472,12 @@
         ".bubble[aria-expanded=\"true\"]{background:var(--df-messenger-primary-color,#0c686d)!important}",
         ".bubble[aria-expanded=\"true\"]{bottom:-39px}",
         ".bubble[aria-expanded=\"false\"]{background:transparent!important}",
-        ".bubble[aria-expanded=\"false\"]{bottom:0}"
+        ".bubble[aria-expanded=\"false\"]{bottom:0}",
+        ".bubble .icon,.bubble .icon img{pointer-events:none}",
+        ".bubble[aria-expanded=\"false\"] .icon{position:relative}",
+        "[data-assistant-art-hit]{display:none}",
+        // Nontransparent bounds of the unchanged 360px PNG: x=4..322, full height.
+        ".bubble[aria-expanded=\"false\"] [data-assistant-art-hit]{display:block;position:absolute;inset:0 10.555555% 0 1.111111%;pointer-events:auto}"
       ].join("");
       bubble.shadowRoot.appendChild(style);
     }
@@ -487,7 +492,10 @@
       image.setAttribute("data-assistant-chat-bubble-icon", "true");
       image.setAttribute("alt", "");
       image.setAttribute("aria-hidden", "true");
-      icon.appendChild(image);
+      var artHit = document.createElement("span");
+      artHit.setAttribute("data-assistant-art-hit", "");
+      artHit.setAttribute("aria-hidden", "true");
+      icon.append(image, artHit);
     }
 
     if (image.getAttribute("src") !== ASSISTANT_CHAT_BUBBLE_ICON) {
@@ -510,14 +518,15 @@
     return "./assets/images/assistant/" + ASSISTANT_STATES[state] + "." + extension;
   }
 
-  var assistantStatesPreloaded = false;
-  function preloadAssistantStates() {
-    if (assistantStatesPreloaded) return;
-    assistantStatesPreloaded = true;
-    Object.keys(ASSISTANT_STATES).forEach(function (state) {
-      var image = new Image();
-      image.src = assistantAssetPath(state, "webp");
-    });
+  function renderAssistantImage(panel) {
+    var state = panel.dataset.state;
+    var source = panel.querySelector("[data-assistant-source]");
+    var image = panel.querySelector("[data-assistant-image]");
+    if (image.dataset.renderedState === state) return;
+
+    source.srcset = assistantAssetPath(state, "webp");
+    image.src = assistantAssetPath(state, "png");
+    image.dataset.renderedState = state;
   }
 
   function updateAssistantCopy(panel, state) {
@@ -550,17 +559,14 @@
     clearAssistantStateTimer();
     assistantSwapToken += 1;
     var token = assistantSwapToken;
-    var source = panel.querySelector("[data-assistant-source]");
-    var image = panel.querySelector("[data-assistant-image]");
-
     panel.dataset.state = state;
-    panel.classList.add("is-changing");
+    if (panel.hidden) return;
 
+    panel.classList.add("is-changing");
     window.setTimeout(function () {
       if (token !== assistantSwapToken) return;
-      if (source) source.srcset = assistantAssetPath(state, "webp");
-      if (image) image.src = assistantAssetPath(state, "png");
       panel.classList.remove("is-changing");
+      updateAssistantPanel();
     }, ASSISTANT_TIMING.imageSwap);
   }
 
@@ -572,13 +578,9 @@
     var panel = document.querySelector(".assistant-panel");
     if (!panel) return;
 
-    var source = panel.querySelector("[data-assistant-source]");
-    var image = panel.querySelector("[data-assistant-image]");
     panel.dataset.state = "idle";
     panel.classList.remove("is-changing");
     updateAssistantCopy(panel, "idle");
-    if (source) source.srcset = assistantAssetPath("idle", "webp");
-    if (image) image.src = assistantAssetPath("idle", "png");
   }
 
   function scheduleAssistantIdle(delay) {
@@ -614,6 +616,88 @@
     setAssistantState("thinking");
   }
 
+  function focusClosedLauncher(root) {
+    var launcher = root.querySelector(".bubble");
+    if (!launcher) return;
+    if (getComputedStyle(launcher).visibility === "visible") {
+      launcher.focus({preventScroll: true});
+      return;
+    }
+    // The full artwork may need to stay hidden at the current scroll position.
+    var shortcut = document.getElementById("open-helper");
+    var fallback = shortcut && shortcut.getClientRects().length ? shortcut : document.getElementById("content");
+    if (fallback) fallback.focus({preventScroll: true});
+  }
+
+  function installShortClose(bubble) {
+    var root = bubble && bubble.shadowRoot;
+    var chat = root && root.querySelector('.chat-wrapper');
+    if (!chat || chat.querySelector('.rental-chat-controls')) return;
+    var controls = document.createElement('div');
+    controls.className = 'rental-chat-controls';
+    controls.innerHTML = '<button type="button" class="rental-chat-close" aria-label="關閉小幫手">關閉小幫手 ×</button>';
+    var style = document.createElement('style');
+    style.textContent = '.bubble,.chat-wrapper{pointer-events:auto}.rental-chat-controls{display:none}:host-context([data-short-chat]) .rental-chat-controls{display:flex;justify-content:flex-end;flex:0 0 44px;background:var(--paper,#f8f5ee)}:host-context([data-short-chat]) .chat-wrapper.expanded{display:flex!important;flex-direction:column!important}:host-context([data-short-chat]) df-messenger-chat{flex:1;min-height:0;height:auto!important}.rental-chat-close{min-width:44px;min-height:44px;border:0;background:#0c686d;color:#fff;font:inherit;cursor:pointer}.rental-chat-close:focus-visible{outline:3px solid #a64d16;outline-offset:-3px}';
+    root.appendChild(style);
+    chat.prepend(controls);
+    controls.querySelector('button').addEventListener('click', function () {
+      bubble.closeChat();
+    });
+  }
+
+  // Keep the closed launcher out of real action hit regions, including while scrolling.
+  function avoidLauncherActions() {
+    var elements = getMessengerElements();
+    var button = elements.bubble && elements.bubble.shadowRoot && elements.bubble.shadowRoot.querySelector('.bubble');
+    if (!button) return;
+    ['position','top','left','right','bottom','visibility'].forEach(function (key) { button.style.removeProperty(key); });
+    if (chatIsOpen) return;
+    var viewport = getViewportSize();
+    var margin = 14;
+    var rect = button.getBoundingClientRect();
+    if (!rect.width) return;
+    var artwork = button.querySelector("[data-assistant-art-hit]");
+    var regions = [rect];
+    if (artwork) regions.push(artwork.getBoundingClientRect());
+
+    var farRight = Math.max.apply(null, regions.map(function (region) { return region.right; }));
+    var offsetX = viewport.left + viewport.width - margin - farRight;
+    var x = rect.left + offsetX;
+    var top = viewport.top + margin;
+    var bottom = viewport.top + viewport.height - margin;
+    var minY = top + rect.top - Math.min.apply(null, regions.map(function (region) { return region.top; }));
+    var maxY = bottom + rect.top - Math.max.apply(null, regions.map(function (region) { return region.bottom; }));
+    var actions = document.querySelectorAll(".v2-site a,.v2-site button,.v2-site summary");
+
+    // Each horizontal overlap excludes a vertical interval for the button's top.
+    var blocked = [];
+    actions.forEach(function (action) {
+      var target = action.getBoundingClientRect();
+      if (!target.width || !target.height || target.bottom <= top || target.top >= bottom) return;
+      regions.forEach(function (region) {
+        if (region.right + offsetX > target.left && region.left + offsetX < target.right) {
+          blocked.push([target.top - (region.bottom - rect.top), target.bottom - (region.top - rect.top)]);
+        }
+      });
+    });
+    blocked.sort(function (a, b) { return b[1] - a[1]; });
+    var y = Math.floor(maxY);
+    blocked.forEach(function (interval) {
+      if (y > interval[0] && y < interval[1]) y = Math.floor(interval[0] - 0.5);
+    });
+
+    var farLeft = Math.min.apply(null, regions.map(function (region) { return region.left; })) + offsetX;
+    if (y < minY || farLeft < viewport.left + margin) {
+      button.style.setProperty('visibility','hidden','important');
+      return;
+    }
+    button.style.setProperty('position','fixed','important');
+    button.style.setProperty('left',x+'px','important');
+    button.style.setProperty('top',y+'px','important');
+    button.style.setProperty('right','auto','important');
+    button.style.setProperty('bottom','auto','important');
+  }
+
   function resizeMessenger() {
     var elements = getMessengerElements();
     if (!elements.messenger || !elements.bubble) return;
@@ -631,6 +715,7 @@
     elements.messenger.style.setProperty('--rental-chat-top', chatTop + 'px');
     elements.messenger.style.setProperty('--rental-chat-left', (viewport.left + viewport.width - margin - chatWidth) + 'px');
     elements.messenger.toggleAttribute('data-compact-chat', chatHeight < 420);
+    installShortClose(elements.bubble);
     var root = elements.bubble.shadowRoot;
     if (root && !root.querySelector('[data-rental-chat-geometry]')) {
       var geometry = document.createElement('style');
@@ -644,7 +729,7 @@
     elements.messenger.style.setProperty("--df-messenger-chat-window-height", heightValue + "px");
     if (elements.bubble.getAttribute("chat-width") !== widthValue) elements.bubble.setAttribute("chat-width", widthValue);
     if (elements.bubble.getAttribute("chat-height") !== heightValue) elements.bubble.setAttribute("chat-height", heightValue);
-    window.requestAnimationFrame(updateAssistantPanel);
+    window.requestAnimationFrame(function () { updateAssistantPanel(); avoidLauncherActions(); });
   }
 
   function canShowAssistantPanel(viewport, chatWidth, right) {
@@ -679,51 +764,57 @@
     var messengerStyle = getComputedStyle(elements.messenger);
     var right = parseFloat(messengerStyle.right) || 14;
     var chatWidth = getCssPixels(elements.messenger, "--df-messenger-chat-window-width", MESSENGER_LIMITS.maxWidth);
-    var isVisible = chatIsOpen && canShowAssistantPanel(viewport, chatWidth, right);
-    // Use the actual chat rectangle; the vendor applies its own window offset.
+    var panel = elements.assistantPanel;
     var chat = elements.bubble && elements.bubble.shadowRoot && elements.bubble.shadowRoot.querySelector(".chat-wrapper");
-    if (isVisible && chat) {
-      var rect = chat.getBoundingClientRect();
-      if (rect.width > 50 && rect.height > 50) {
-        var panelWidth = elements.assistantPanel.getBoundingClientRect().width || MESSENGER_LIMITS.assistantPanelWidth;
-        elements.assistantPanel.style.left = (rect.left - panelWidth + MESSENGER_LIMITS.assistantPanelOverlap) + "px";
-        elements.assistantPanel.style.right = "auto";
-        elements.assistantPanel.style.top = rect.top + "px";
-        elements.assistantPanel.style.bottom = "auto";
-        elements.assistantPanel.style.height = rect.height + "px";
-      }
+    // The vendor window can still be unmeasurable while it opens.
+    var canShow = chatIsOpen && canShowAssistantPanel(viewport, chatWidth, right);
+    var rect = canShow && chat && chat.getBoundingClientRect();
+    var panelLeft = rect && rect.left - MESSENGER_LIMITS.assistantPanelWidth + MESSENGER_LIMITS.assistantPanelOverlap;
+    var isVisible = Boolean(rect && rect.width > 50 && rect.height > 50 &&
+      panelLeft >= viewport.left + MESSENGER_LIMITS.assistantPanelLeftMargin);
+    if (isVisible) {
+      panel.style.left = panelLeft + "px";
+      panel.style.right = "auto";
+      panel.style.top = rect.top + "px";
+      panel.style.bottom = "auto";
+      panel.style.height = rect.height + "px";
     } else {
-      elements.assistantPanel.style.left = "";
-      elements.assistantPanel.style.right = "";
-      elements.assistantPanel.style.top = "";
-      elements.assistantPanel.style.bottom = "";
-      elements.assistantPanel.style.height = "";
+      panel.style.left = "";
+      panel.style.right = "";
+      panel.style.top = "";
+      panel.style.bottom = "";
+      panel.style.height = "";
+      panel.classList.remove("is-changing");
     }
     setAssistantPanelVisible(elements, isVisible);
+    if (isVisible && !panel.classList.contains("is-changing")) renderAssistantImage(panel);
   }
 
   function bindAssistantEvents(elements) {
     if (!elements.assistantPanel || elements.assistantPanel.dataset.eventsBound === "true") return;
     document.addEventListener("df-chat-open-changed", function (event) {
       var detail = event.detail || {};
+      var bubbleRoot = elements.bubble.shadowRoot;
+      var returnFocus = chatIsOpen && detail.isOpen === false && bubbleRoot &&
+        (bubbleRoot.activeElement || elements.messenger.hasAttribute("data-short-chat"));
       handleChatOpenChange(detail.isOpen);
+      if (chatIsOpen) showTemporaryAssistantState("welcome", ASSISTANT_TIMING.welcome);
+      else resetAssistantState();
       resizeMessenger();
       updateAssistantPanel();
       installInputExtras();
       window.requestAnimationFrame(function () {
+        if (returnFocus) focusClosedLauncher(bubbleRoot);
         updateAssistantPanel();
         window.requestAnimationFrame(updateAssistantPanel);
       });
       window.setTimeout(updateAssistantPanel, 150);
       window.setTimeout(updateAssistantPanel, 350);
       if (chatIsOpen) {
-        preloadAssistantStates();
         hideChatTitlebar();
         window.setTimeout(hideChatTitlebar, 120);
         window.setTimeout(hideChatTitlebar, 320);
-        showTemporaryAssistantState("welcome", ASSISTANT_TIMING.welcome);
       }
-      else resetAssistantState();
     });
     document.addEventListener("df-user-input-entered", handleUserInputEntered);
     document.addEventListener("df-citation-clicked", function (event) {
@@ -839,6 +930,14 @@
     var root = chat && chat.shadowRoot;
     var input = root && root.querySelector('df-messenger-user-input');
     if (!input) return;
+    var inputRoot = input.shadowRoot;
+    var textarea = inputRoot && inputRoot.querySelector('textarea');
+    if (textarea && !textarea.dataset.rentalOverflowBound) {
+      function updateInputOverflow() { textarea.style.overflowY = textarea.value ? 'auto' : 'hidden'; textarea.style.boxSizing = 'border-box'; }
+      textarea.addEventListener('input', updateInputOverflow);
+      textarea.dataset.rentalOverflowBound = 'true';
+      updateInputOverflow();
+    }
     var existing = root.querySelector('.rental-input-extras');
     if (existing) { updateInputExtras(existing); return; }
     var extras = document.createElement('div');
@@ -901,6 +1000,13 @@
       elements.assistantPanel.dataset.topicsBound = 'true';
     }
     bindMessengerResize();
+    if (!elements.bubble.dataset.actionAvoidanceBound) {
+      var pendingAvoidance = false;
+      function scheduleAvoidance() { if (!pendingAvoidance) { pendingAvoidance = true; requestAnimationFrame(function(){pendingAvoidance=false;avoidLauncherActions();}); } }
+      window.addEventListener('scroll', scheduleAvoidance, {passive:true});
+      new ResizeObserver(scheduleAvoidance).observe(document.querySelector('.v2-site') || document.body);
+      elements.bubble.dataset.actionAvoidanceBound = 'true';
+    }
     armDirectEntry(elements.messenger);
     var chatWindow = elements.bubble.shadowRoot && elements.bubble.shadowRoot.querySelector('.chat-wrapper');
     if (chatWindow && !elements.bubble.dataset.geometryBound) {

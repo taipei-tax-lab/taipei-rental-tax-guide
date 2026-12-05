@@ -340,3 +340,6 @@ df-messenger[data-compact-chat] {
   --df-messenger-input-inner-padding: 8px 44px 8px 12px;
 }
 
+
+/* Only the actual launcher/chat surfaces intercept pointer input. */
+df-messenger, df-messenger-chat-bubble { pointer-events: none; }

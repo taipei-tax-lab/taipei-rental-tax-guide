@@ -3,6 +3,8 @@
   const site = document.querySelector('.v2-site');
   if (!site || !window.RentalGuideRules) return;
   const pages = Array.from(site.querySelectorAll('[data-page]'));
+  const entryShell = site.querySelector('[data-entry-shell]');
+  const sharedPages = ['home', 'direct-apply', 'operation-guide'];
   const panels = Array.from(site.querySelectorAll('[data-audience-panel]'));
   const stage = document.getElementById('guide-stage');
   const guide = document.getElementById('guide');
@@ -129,7 +131,24 @@
       mark.hidden = button.dataset.audience !== audience;
     }
   }
-  function route(initial = false) {
+  let routeGeneration = 0;
+  let restoringEntryHistory = false;
+  let pendingEntryHeading = null;
+  let historyEntryY = null;
+  function alignEntryHeading(heading) {
+    const inset = 28 + (window.visualViewport?.offsetTop || 0);
+    const root = document.scrollingElement;
+    const desired = heading.getBoundingClientRect().top + window.scrollY - inset;
+    const limit = Math.max(0, root.scrollHeight - document.documentElement.clientHeight);
+    const top = Math.max(0, Math.min(desired, limit));
+    // Even at the right coordinate, cancel any pending native smooth fragment scroll.
+    window.scrollTo({top, behavior: 'instant'});
+  }
+  function route(initial = false, reason = 'hash') {
+    const generation = ++routeGeneration;
+    if (reason === 'history') pendingEntryHeading = null;
+    const restoreY = reason === 'history' ? historyEntryY : null;
+    historyEntryY = null;
     let hash;
     try { hash = decodeURIComponent(location.hash.slice(1)); } catch { hash = ''; }
     // Preserve previously published anchors without reviving duplicate sections.
@@ -137,6 +156,10 @@
     hash = aliases[hash] || hash;
     const destination = pages.find(page => page.dataset.page === hash);
     const pageName = destination ? destination.dataset.page : 'home';
+    if (initial && (['owners', 'tenants'].includes(hash) || ['direct-apply', 'operation-guide'].includes(pageName))) {
+      history.replaceState({...history.state, rentalEntry: location.hash}, '');
+    }
+    if (pageName !== 'operation-guide') window.RentalOperationGuide?.pause();
     const inline = desktop.matches && pageName.startsWith('plan-');
     for (const plan of planPages) {
       const isInline = inline && plan === destination;
@@ -147,6 +170,7 @@
       back.textContent = isInline ? '收合內容 ↑' : '← 返回出租方案';
     }
     site.classList.toggle('v2-has-inline', inline);
+    entryShell.hidden = !sharedPages.includes(pageName) && !inline;
     for (const card of site.querySelectorAll('.v2-plan-card')) {
       const selected = inline && card.hash === '#' + pageName;
       card.classList.toggle('v2-selected', selected);
@@ -162,15 +186,44 @@
     const previousPage = currentPage;
     currentPage = pageName;
     const visiblePage = pages.find(page => page.dataset.page === pageName);
-    const title = visiblePage.querySelector('h1');
+    const title = pageName === 'home' ? document.getElementById('home-title') : visiblePage.querySelector('h1, h2');
     document.title = pageName === 'home' ? baseTitle : `${title.textContent}｜出租房屋租稅優惠專區`;
     const target = document.getElementById(hash);
     if (target?.tagName === 'DETAILS') target.open = true;
     if (pageName === 'home' && target?.closest('[data-audience-panel]')) {
       setAudience(target.closest('[data-audience-panel]').dataset.audiencePanel);
     }
+    // Entry selection follows the current content, without introducing new analytics events.
+    for (const control of site.querySelectorAll('[data-audience], [data-entry-page]')) {
+      const selected = control.dataset.entryPage ? control.dataset.entryPage === pageName : (pageName === 'home' || inline) && control.dataset.audience === audience;
+      if (selected) control.setAttribute('aria-current', 'true');
+      else control.removeAttribute('aria-current');
+      let mark = control.querySelector('.v2-audience-selected');
+      if (!mark && selected) { mark = el('span', 'v2-audience-selected', '目前選擇'); control.append(mark); }
+      if (mark) mark.hidden = !selected;
+    }
     requestAnimationFrame(() => {
-      if (inline) {
+      if (generation !== routeGeneration) return;
+      if (sharedPages.includes(pageName) && (pageName !== 'home' || (['owners', 'tenants'].includes(hash) && !returningPlan))) {
+        const content = pageName === 'home' ? document.getElementById(hash) : visiblePage;
+        const heading = content.querySelector('h1, h2');
+        const position = initial || reason === 'entry' || reason === 'hash' || pendingEntryHeading === heading;
+        if (position) {
+          pendingEntryHeading = heading;
+          // A second frame measures the heading after the newly visible content has reflowed.
+          requestAnimationFrame(() => {
+            if (generation !== routeGeneration || !heading.getClientRects().length) return;
+            alignEntryHeading(heading);
+            pendingEntryHeading = null;
+            if (!initial) focus(heading);
+          });
+        } else if (!initial && reason !== 'resize') {
+          focus(heading);
+          if (Number.isFinite(restoreY)) requestAnimationFrame(() => {
+            if (generation === routeGeneration) window.scrollTo({top: restoreY, behavior: 'instant'});
+          });
+        }
+      } else if (inline) {
         const grid = site.querySelector('.v2-plan-grid');
         const gridBottom = grid.getBoundingClientRect().bottom + window.scrollY;
         window.scrollTo({top: Math.max(0, gridBottom - Math.min(240, innerHeight * .3)), behavior: 'instant'});
@@ -191,6 +244,10 @@
         if (!initial) focus(document.getElementById('home-title'));
       }
     });
+    // Register synchronously: load may precede the first animation frame.
+    if (initial && document.readyState !== 'complete') window.addEventListener('load', () => {
+      if (generation === routeGeneration) route(true);
+    }, {once: true});
   }
 
   site.addEventListener('click', event => {
@@ -198,18 +255,42 @@
     if (audienceControl) analytics?.track('audience_select', {audience: audienceControl.dataset.audience});
     const planCard = event.target.closest('.v2-plan-card');
     if (planCard) analytics?.track('plan_select', {plan_id: planCard.id.replace('card-', '')});
-    const serviceEntry = event.target.closest('[data-service-entry="income_standard"]');
+    const serviceEntry = event.target.closest('a[data-service-entry]');
     if (serviceEntry) {
       const host = analytics?.destinationHost(serviceEntry.href);
-      if (host) analytics.track('service_entry_click', {service_id: 'income_standard', destination_host: host});
+      if (host) analytics.track('service_entry_click', {service_id: serviceEntry.dataset.serviceEntry, destination_host: host});
     }
+    if (event.target.closest('.v2-audience [data-entry-page="direct-apply"]')) analytics?.track('direct_apply_open');
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (link.matches('[data-audience], [data-entry-page]')) {
+      // Shared entry controls switch lower content without native anchor scrolling first.
+      event.preventDefault();
+      const changed = link.hash !== location.hash;
+      if (changed) history.pushState({...history.state, rentalEntry: link.hash}, '', link.hash);
+      route(false, changed ? 'entry' : 'repeat');
+      return;
+    }
     if (link.dataset.returnPlan) returningPlan = link.dataset.returnPlan;
     if (link.hash === location.hash) { event.preventDefault(); route(); }
   });
-  window.addEventListener('hashchange', () => route());
-  desktop.addEventListener('change', () => route());
+  // Native restoration can clamp against the previous, shorter entry page.
+  // Capture its saved coordinate before reflow, then restore after the destination is visible.
+  window.addEventListener('scroll', () => {
+    if (!restoringEntryHistory && history.state?.rentalEntry === location.hash) {
+      history.replaceState({...history.state, rentalScrollY: window.scrollY}, '');
+    }
+  }, {passive: true});
+  window.addEventListener('popstate', event => {
+    restoringEntryHistory = event.state?.rentalEntry === location.hash;
+    historyEntryY = restoringEntryHistory ? event.state?.rentalScrollY : null;
+  });
+  window.addEventListener('hashchange', () => {
+    const reason = restoringEntryHistory ? 'history' : 'hash';
+    restoringEntryHistory = false;
+    route(false, reason);
+  });
+  desktop.addEventListener('change', () => route(false, 'resize'));
 
   // The existing component owns the conversation. This shortcut only opens it.
   let messengerReady = false;
