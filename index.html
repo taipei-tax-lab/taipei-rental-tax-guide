@@ -19,7 +19,7 @@
   </script>
   <link rel="icon" href="./assets/images/tpctax-mark.png" type="image/png">
   <link rel="stylesheet" href="./assets/css/site.css?v=cf2af82c98">
-  <link rel="stylesheet" href="./assets/css/guide-v2.css?v=e454060175">
+  <link rel="stylesheet" href="./assets/css/guide-v2.css?v=31d213b1fd">
   <!-- The existing Messenger theme, markup and runtime remain unchanged. -->
   <link rel="stylesheet" href="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/themes/df-messenger-default.css">
   <link rel="stylesheet" href="./assets/css/messenger.css?v=015a53b8d5">
@@ -32,6 +32,12 @@
         <img class="v2-brand-logo" src="./assets/images/tpctax-logo.png" width="904" height="183" alt="臺北市稅捐稽徵處">
         <strong class="v2-brand-title">出租房屋租稅優惠專區</strong>
       </a>
+      <div class="v2-font-controls" role="group" aria-label="字級調整" hidden>
+        <span>字級 <output id="font-size-status" aria-live="polite">100%</output></span>
+        <button type="button" data-font-step="-1" aria-label="縮小字級">A−</button>
+        <button type="button" data-font-step="0" aria-label="恢復標準字級">A</button>
+        <button type="button" data-font-step="1" aria-label="放大字級">A＋</button>
+      </div>
     </header>
     <main id="content" tabindex="-1">
         <section id="top" data-entry-shell class="v2-hero" aria-labelledby="home-title">
@@ -48,7 +54,7 @@
               <div class="v2-audience-button v2-income-standard-entry" role="group" aria-labelledby="income-standard-title">
                 <svg data-card-icon="standard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 7-6 7 6M4 8v12h5m-2-6h2"/><rect x="12" y="10" width="9" height="12" rx="2"/><path d="M15 13h3m-3 3h.1m2.9 0h.1M15 19h.1m2.9 0h.1"/></svg>
                 <div class="v2-income-standard-panel">
-                  <strong id="income-standard-title"><span>出租房屋所得</span><span>達租金標準</span></strong>
+                  <strong id="income-standard-title"><span>一般出租房屋</span><span>所得達租金標準</span></strong>
                   <div class="v2-income-standard-actions"><a class="v2-income-standard-action" data-service-entry="income_standard_calculate" href="https://services.arpa.tpctax.dof.gov.taipei/rentStandard/index.php?content=calculator" target="_blank" rel="noopener noreferrer">試算<span class="sr-only">（另開新視窗）</span></a><a class="v2-income-standard-action" data-service-entry="income_standard_apply" href="https://services.arpa.tpctax.dof.gov.taipei/incomeReachStandard/form.php" target="_blank" rel="noopener noreferrer">申請<span class="sr-only">（另開新視窗）</span></a></div>
                 </div>
               </div>
@@ -254,7 +260,7 @@
   <script src="./assets/js/analytics.js?v=ca3087a9b7"></script>
   <script src="./assets/js/guide-rules.js?v=41c1a336de"></script>
   <script src="./assets/js/operation-guide.js?v=79b3348395"></script>
-  <script src="./assets/js/guide-ui.js?v=865bf61195"></script>
+  <script src="./assets/js/guide-ui.js?v=b9fda7a1e4"></script>
   <!-- Dialogflow CX Conversational Messenger -->
 <script src="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-messenger.js"></script>
 

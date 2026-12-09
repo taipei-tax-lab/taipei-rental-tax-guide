@@ -34,6 +34,9 @@ async function withPage(browser, viewport, run) {
 }
 
 async function load(page, route, font) {
+  if (process.env.GUIDE_FONT_LEVEL) await page.addInitScript(level => {
+    localStorage.setItem('rental-guide-font-size', level);
+  }, process.env.GUIDE_FONT_LEVEL);
   await page.goto(new URL('#' + route, base).href);
   await page.locator('.assistant-panel').waitFor({state: 'attached'});
   await page.waitForFunction(() => document.querySelector('df-messenger-chat-bubble')?.shadowRoot

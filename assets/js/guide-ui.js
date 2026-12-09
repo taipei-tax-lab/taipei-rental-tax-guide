@@ -2,6 +2,33 @@
   'use strict';
   const site = document.querySelector('.v2-site');
   if (!site || !window.RentalGuideRules) return;
+  const fontControls = site.querySelector('.v2-font-controls');
+  if (fontControls) {
+    const sizes = [90, 100, 125, 150];
+    const key = 'rental-guide-font-size';
+    const buttons = [...fontControls.querySelectorAll('[data-font-step]')];
+    let level = 1;
+    try {
+      const saved = sizes.indexOf(Number(localStorage.getItem(key)));
+      if (saved >= 0) level = saved;
+    } catch { /* Storage is optional in embedded/private browsers. */ }
+    function renderFontSize() {
+      site.style.setProperty('--v2-font-scale', sizes[level] / 100);
+      fontControls.querySelector('output').textContent = sizes[level] + '%';
+      // Preserve keyboard focus on the button that reached a limit.
+      buttons[0].setAttribute('aria-disabled', String(level === 0));
+      buttons[2].setAttribute('aria-disabled', String(level === sizes.length - 1));
+    }
+    for (const button of buttons) button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const step = Number(button.dataset.fontStep);
+      level = step ? level + step : 1;
+      renderFontSize();
+      try { localStorage.setItem(key, String(sizes[level])); } catch { /* Session still works. */ }
+    });
+    renderFontSize();
+    fontControls.hidden = false;
+  }
   const pages = Array.from(site.querySelectorAll('[data-page]'));
   const entryShell = site.querySelector('[data-entry-shell]');
   const sharedPages = ['home', 'direct-apply', 'operation-guide'];

@@ -32,6 +32,12 @@
         <img class="v2-brand-logo" src="./assets/images/tpctax-logo.png" width="904" height="183" alt="臺北市稅捐稽徵處">
         <strong class="v2-brand-title">出租房屋租稅優惠專區</strong>
       </a>
+      <div class="v2-font-controls" role="group" aria-label="字級調整" hidden>
+        <span>字級 <output id="font-size-status" aria-live="polite">100%</output></span>
+        <button type="button" data-font-step="-1" aria-label="縮小字級">A−</button>
+        <button type="button" data-font-step="0" aria-label="恢復標準字級">A</button>
+        <button type="button" data-font-step="1" aria-label="放大字級">A＋</button>
+      </div>
     </header>
     <main id="content" tabindex="-1">
         <section id="top" data-entry-shell class="v2-hero" aria-labelledby="home-title">
@@ -48,7 +54,7 @@
               <div class="v2-audience-button v2-income-standard-entry" role="group" aria-labelledby="income-standard-title">
                 {{STANDARD_ICON}}
                 <div class="v2-income-standard-panel">
-                  <strong id="income-standard-title"><span>出租房屋所得</span><span>達租金標準</span></strong>
+                  <strong id="income-standard-title"><span>一般出租房屋</span><span>所得達租金標準</span></strong>
                   <div class="v2-income-standard-actions">{{INCOME_STANDARD_ACTIONS}}</div>
                 </div>
               </div>
