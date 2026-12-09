@@ -1,6 +1,8 @@
 # NEXT_TASK — 2026-12-09 第六張卡片名稱與頁首字級控制
 
-狀態：**APPROVED_PENDING_IMPLEMENTATION**（2026-12-09，Asia/Taipei）。
+狀態：**IMPLEMENTED_TEST_SITE_VERIFIED_PENDING_REVIEW**（2026-12-09，Asia/Taipei）。
+本輪驗證與限制見 [報告](evidence/2026-12-09-header-font/REPORT.md)。下一項開發需求尚待核定。
+
 指定分支：`feat/direct-apply-operation-guide-20261031`。開工參考 HEAD：`2332250068b247d6baa9cb856be2ca97f60b11d8`；Codex 開工仍須核對即時遠端 HEAD，不可強制覆寫。
 
 ## 1. 本輪核定需求

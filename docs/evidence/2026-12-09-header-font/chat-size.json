@@ -1,0 +1,629 @@
+{
+  "base": "https://rental-tax-guide-test.pages.dev",
+  "baseline": false,
+  "tlsDiagnostic": false,
+  "vendor": "Google static shell; CX API blocked",
+  "rows": [
+    {
+      "width": 1440,
+      "height": 900,
+      "font": 100,
+      "button": {
+        "x": 1324.828125,
+        "y": 574,
+        "width": 84,
+        "height": 84,
+        "top": 574,
+        "right": 1408.828125,
+        "bottom": 658,
+        "left": 1324.828125
+      },
+      "image": {
+        "x": 1291.828125,
+        "y": 541,
+        "width": 150,
+        "height": 150,
+        "top": 541,
+        "right": 1441.828125,
+        "bottom": 691,
+        "left": 1291.828125
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        1293.4947916666667,
+        541,
+        1425.9947916666667,
+        691
+      ],
+      "artHit": {
+        "x": 1293.484375,
+        "y": 541,
+        "width": 132.515625,
+        "height": 150,
+        "top": 541,
+        "right": 1426,
+        "bottom": 691,
+        "left": 1293.484375
+      },
+      "visible": true,
+      "character": [
+        1315.3697916666667,
+        672.875,
+        true
+      ],
+      "prompt": [
+        1338.703125,
+        551.625,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 1892,
+      "height": 873,
+      "font": 100,
+      "button": {
+        "x": 1776.828125,
+        "y": 742,
+        "width": 84,
+        "height": 84,
+        "top": 742,
+        "right": 1860.828125,
+        "bottom": 826,
+        "left": 1776.828125
+      },
+      "image": {
+        "x": 1743.828125,
+        "y": 709,
+        "width": 150,
+        "height": 150,
+        "top": 709,
+        "right": 1893.828125,
+        "bottom": 859,
+        "left": 1743.828125
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        1745.4947916666667,
+        709,
+        1877.9947916666667,
+        859
+      ],
+      "artHit": {
+        "x": 1745.484375,
+        "y": 709,
+        "width": 132.515625,
+        "height": 150,
+        "top": 709,
+        "right": 1878,
+        "bottom": 859,
+        "left": 1745.484375
+      },
+      "visible": true,
+      "character": [
+        1767.3697916666667,
+        840.875,
+        true
+      ],
+      "prompt": [
+        1790.703125,
+        719.625,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "font": 100,
+      "button": {
+        "x": 217.921875,
+        "y": 279,
+        "width": 72,
+        "height": 72,
+        "top": 279,
+        "right": 289.921875,
+        "bottom": 351,
+        "left": 217.921875
+      },
+      "image": {
+        "x": 187.921875,
+        "y": 249,
+        "width": 132,
+        "height": 132,
+        "top": 249,
+        "right": 319.921875,
+        "bottom": 381,
+        "left": 187.921875
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        189.38854166666667,
+        249,
+        305.98854166666666,
+        381
+      ],
+      "artHit": {
+        "x": 189.375,
+        "y": 249,
+        "width": 116.625,
+        "height": 132,
+        "top": 249,
+        "right": 306,
+        "bottom": 381,
+        "left": 189.375
+      },
+      "visible": true,
+      "character": [
+        208.63854166666667,
+        365.05,
+        true
+      ],
+      "prompt": [
+        229.171875,
+        258.35,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "font": 200,
+      "button": {
+        "x": 217.921875,
+        "y": 524,
+        "width": 72,
+        "height": 72,
+        "top": 524,
+        "right": 289.921875,
+        "bottom": 596,
+        "left": 217.921875
+      },
+      "image": {
+        "x": 187.921875,
+        "y": 494,
+        "width": 132,
+        "height": 132,
+        "top": 494,
+        "right": 319.921875,
+        "bottom": 626,
+        "left": 187.921875
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        189.38854166666667,
+        494,
+        305.98854166666666,
+        626
+      ],
+      "artHit": {
+        "x": 189.375,
+        "y": 494,
+        "width": 116.625,
+        "height": 132,
+        "top": 494,
+        "right": 306,
+        "bottom": 626,
+        "left": 189.375
+      },
+      "visible": true,
+      "character": [
+        208.63854166666667,
+        610.05,
+        true
+      ],
+      "prompt": [
+        229.171875,
+        503.35,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "font": 150,
+      "button": {
+        "x": 287.921875,
+        "y": 446,
+        "width": 72,
+        "height": 72,
+        "top": 446,
+        "right": 359.921875,
+        "bottom": 518,
+        "left": 287.921875
+      },
+      "image": {
+        "x": 257.921875,
+        "y": 416,
+        "width": 132,
+        "height": 132,
+        "top": 416,
+        "right": 389.921875,
+        "bottom": 548,
+        "left": 257.921875
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        259.38854166666664,
+        416,
+        375.98854166666666,
+        548
+      ],
+      "artHit": {
+        "x": 259.375,
+        "y": 416,
+        "width": 116.625,
+        "height": 132,
+        "top": 416,
+        "right": 376,
+        "bottom": 548,
+        "left": 259.375
+      },
+      "visible": true,
+      "character": [
+        278.63854166666664,
+        532.05,
+        true
+      ],
+      "prompt": [
+        299.171875,
+        425.35,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "font": 200,
+      "button": {
+        "x": 311.921875,
+        "y": 728,
+        "width": 72,
+        "height": 72,
+        "top": 728,
+        "right": 383.921875,
+        "bottom": 800,
+        "left": 311.921875
+      },
+      "image": {
+        "x": 281.921875,
+        "y": 698,
+        "width": 132,
+        "height": 132,
+        "top": 698,
+        "right": 413.921875,
+        "bottom": 830,
+        "left": 281.921875
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        283.38854166666664,
+        698,
+        399.98854166666666,
+        830
+      ],
+      "artHit": {
+        "x": 283.375,
+        "y": 698,
+        "width": 116.625,
+        "height": 132,
+        "top": 698,
+        "right": 400,
+        "bottom": 830,
+        "left": 283.375
+      },
+      "visible": true,
+      "character": [
+        302.63854166666664,
+        814.05,
+        true
+      ],
+      "prompt": [
+        323.171875,
+        707.35,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "font": 100,
+      "button": {
+        "x": 728.828125,
+        "y": 119,
+        "width": 84,
+        "height": 84,
+        "top": 119,
+        "right": 812.828125,
+        "bottom": 203,
+        "left": 728.828125
+      },
+      "image": {
+        "x": 695.828125,
+        "y": 86,
+        "width": 150,
+        "height": 150,
+        "top": 86,
+        "right": 845.828125,
+        "bottom": 236,
+        "left": 695.828125
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        697.4947916666666,
+        86,
+        829.9947916666666,
+        236
+      ],
+      "artHit": {
+        "x": 697.484375,
+        "y": 86,
+        "width": 132.515625,
+        "height": 150,
+        "top": 86,
+        "right": 830,
+        "bottom": 236,
+        "left": 697.484375
+      },
+      "visible": true,
+      "character": [
+        719.3697916666666,
+        217.875,
+        true
+      ],
+      "prompt": [
+        742.703125,
+        96.625,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "font": 200,
+      "button": {
+        "x": 728.828125,
+        "y": 259,
+        "width": 84,
+        "height": 84,
+        "top": 259,
+        "right": 812.828125,
+        "bottom": 343,
+        "left": 728.828125
+      },
+      "image": {
+        "x": 695.828125,
+        "y": 226,
+        "width": 150,
+        "height": 150,
+        "top": 226,
+        "right": 845.828125,
+        "bottom": 376,
+        "left": 695.828125
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        697.4947916666666,
+        226,
+        829.9947916666666,
+        376
+      ],
+      "artHit": {
+        "x": 697.484375,
+        "y": 226,
+        "width": 132.515625,
+        "height": 150,
+        "top": 226,
+        "right": 830,
+        "bottom": 376,
+        "left": 697.484375
+      },
+      "visible": true,
+      "character": [
+        719.3697916666666,
+        357.875,
+        true
+      ],
+      "prompt": [
+        742.703125,
+        236.625,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true,
+      "hiddenOnCloseFocusedShortcutAndRecovered": true
+    },
+    {
+      "width": 560,
+      "height": 800,
+      "font": 100,
+      "button": {
+        "x": 457.921875,
+        "y": 677,
+        "width": 72,
+        "height": 72,
+        "top": 677,
+        "right": 529.921875,
+        "bottom": 749,
+        "left": 457.921875
+      },
+      "image": {
+        "x": 427.921875,
+        "y": 647,
+        "width": 132,
+        "height": 132,
+        "top": 647,
+        "right": 559.921875,
+        "bottom": 779,
+        "left": 427.921875
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        429.38854166666664,
+        647,
+        545.9885416666666,
+        779
+      ],
+      "artHit": {
+        "x": 429.375,
+        "y": 647,
+        "width": 116.625,
+        "height": 132,
+        "top": 647,
+        "right": 546,
+        "bottom": 779,
+        "left": 429.375
+      },
+      "visible": true,
+      "character": [
+        448.63854166666664,
+        763.05,
+        true
+      ],
+      "prompt": [
+        469.171875,
+        656.35,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    },
+    {
+      "width": 561,
+      "height": 800,
+      "font": 100,
+      "button": {
+        "x": 445.828125,
+        "y": 610,
+        "width": 84,
+        "height": 84,
+        "top": 610,
+        "right": 529.828125,
+        "bottom": 694,
+        "left": 445.828125
+      },
+      "image": {
+        "x": 412.828125,
+        "y": 577,
+        "width": 150,
+        "height": 150,
+        "top": 577,
+        "right": 562.828125,
+        "bottom": 727,
+        "left": 412.828125
+      },
+      "alpha": [
+        4,
+        0,
+        322,
+        360
+      ],
+      "artwork": [
+        414.4947916666667,
+        577,
+        546.9947916666666,
+        727
+      ],
+      "artHit": {
+        "x": 414.484375,
+        "y": 577,
+        "width": 132.515625,
+        "height": 150,
+        "top": 577,
+        "right": 547,
+        "bottom": 727,
+        "left": 414.484375
+      },
+      "visible": true,
+      "character": [
+        436.3697916666667,
+        708.875,
+        true
+      ],
+      "prompt": [
+        459.703125,
+        587.625,
+        true
+      ],
+      "transparentHit": false,
+      "transparentInViewport": true,
+      "keyboardClosedWithFocus": true,
+      "touchOpened": true
+    }
+  ]
+}

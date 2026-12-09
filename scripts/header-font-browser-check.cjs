@@ -93,6 +93,14 @@ const settle=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestA
     await restricted.goto(base);
     await restricted.getByRole('button',{name:'放大字級'}).click();
     assert.equal(await restricted.locator('#font-size-status').innerText(),'125%');
+    const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+    try{
+      await touch.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
+      const mobile=await touch.newPage();
+      await mobile.goto(base);
+      await mobile.getByRole('button',{name:'放大字級'}).tap();
+      assert.equal(await mobile.locator('#font-size-status').innerText(),'125%');
+    }finally{await touch.close();}
     assert.deepEqual(results.errors,[]);
     const profile=fs.mkdtempSync(path.resolve('.preview/header-font/zoom-'));
     fs.mkdirSync(path.join(profile,'Default'));
