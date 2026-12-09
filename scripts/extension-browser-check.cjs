@@ -9,8 +9,8 @@ fs.mkdirSync(artifacts, {recursive:true});
   const browser = await chromium.launch({...(process.env.BROWSER_EXECUTABLE ? {executablePath:process.env.BROWSER_EXECUTABLE} : {channel:'msedge'}),headless:true});
   const results = {base,testedAt:new Date().toISOString(),viewports:[],media:[],mediaResponses:[],deviceDefaults:[],r2:[]};
   try {
-    // Read-only R2 V6 metadata: 2026-12-05 (Asia/Taipei).
-    for(const [version,size] of [['pc',21810937],['mobile',28805138]]) {
+    // Read-only R2 V7 metadata: 2026-12-10 (Asia/Taipei).
+    for(const [version,size] of [['pc',40343492],['mobile',67313100]]) {
       const src=JSON.parse(fs.readFileSync('site/media.json','utf8')).operationGuide[version].src;
       for(const url of [src.split('?')[0],src]) {
         const head=await fetch(url,{method:'HEAD'});
@@ -68,8 +68,8 @@ fs.mkdirSync(artifacts, {recursive:true});
       await page.locator(selector).click({position:{x:30,y:bounds.height-30}});
       await page.waitForFunction(sel=>{const v=document.querySelector(sel);return v.currentTime>1&&v.readyState>=2&&!v.paused;},selector,{timeout:45000});
       const state=await page.locator(selector).evaluate(v=>({version:v.id,src:v.currentSrc,duration:v.duration,time:v.currentTime,width:v.videoWidth,height:v.videoHeight,error:v.error?.code||null}));
-      assert.ok(state.src.endsWith('?v=6'));
-      assert.ok(Math.abs(state.duration-(version==='pc'?119.6:116.5))<.1,'V6 duration');
+      assert.ok(state.src.endsWith('?v=7'));
+      assert.ok(Math.abs(state.duration-(version==='pc'?185.1:209.2))<.1,'V7 duration');
       assert.equal(state.width,version==='pc'?1920:1080);assert.equal(state.height,version==='pc'?1080:1920);
       assert.ok(Math.abs(bounds.width/bounds.height-(version==='pc'?16/9:9/16))<.01);
       if(version==='mobile')assert.ok(bounds.width<=360);
@@ -179,7 +179,7 @@ fs.mkdirSync(artifacts, {recursive:true});
     assert.ok(results.mediaResponses.every(r=>[200,206].includes(r.status)&&r.mime?.includes('video/mp4')), 'R2 media status/MIME');
     assert.deepEqual(errors,[]);
     fs.writeFileSync(`${artifacts}/extension-results.json`,JSON.stringify(results,null,2));
-    console.log('PASS: V6 metadata/Range/native scrubber/playback/fullscreen, 16:9 + 9:16, phone/tablet defaults, choice/pause/history, five widths.');
+    console.log('PASS: V7 metadata/Range/native scrubber/playback/fullscreen, 16:9 + 9:16, phone/tablet defaults, choice/pause/history, five widths.');
     console.log(JSON.stringify(results));
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

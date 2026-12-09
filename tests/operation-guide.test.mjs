@@ -15,7 +15,7 @@ test('six entries preserve existing destinations and expose both new hash pages'
   for (const hash of ['owners','tenants','direct-apply','operation-guide']) assert.ok(entries.includes(`href="#${hash}"`));
   assert.ok(entries.includes('id="open-helper"'));
   assert.ok(entries.includes('data-service-entry="income_standard_calculate"'));
-  assert.ok(entries.includes('觀看 2 分鐘使用教學'));
+  assert.ok(entries.includes('觀看使用教學'));
   assert.doesNotMatch(html, /返回首頁/);
 });
 
