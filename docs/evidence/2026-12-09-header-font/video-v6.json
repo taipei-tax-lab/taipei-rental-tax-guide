@@ -1,0 +1,195 @@
+{
+  "base": "https://rental-tax-guide-test.pages.dev/",
+  "testedAt": "2026-12-09T15:38:44.051Z",
+  "viewports": [
+    {
+      "width": 1440,
+      "entries": 6,
+      "overflow": false
+    },
+    {
+      "width": 1100,
+      "entries": 6,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "entries": 6,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "entries": 6,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "entries": 6,
+      "overflow": false
+    }
+  ],
+  "media": [
+    {
+      "version": "guide-video-pc",
+      "src": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-pc.mp4?v=6",
+      "duration": 119.6,
+      "time": 1.054567,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "display": {
+        "width": 960,
+        "height": 540,
+        "objectFit": "contain"
+      },
+      "nativeSeekTime": 78.601746
+    },
+    {
+      "version": "guide-video-mobile",
+      "src": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-mobile.mp4?v=6",
+      "duration": 116.5,
+      "time": 1.043818,
+      "width": 1080,
+      "height": 1920,
+      "error": null,
+      "display": {
+        "width": 360,
+        "height": 640,
+        "objectFit": "contain"
+      },
+      "nativeSeekTime": 78.158227
+    }
+  ],
+  "mediaResponses": [
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-pc.mp4?v=6",
+      "status": 206,
+      "mime": "video/mp4"
+    },
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-pc.mp4?v=6",
+      "status": 206,
+      "mime": "video/mp4"
+    },
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-mobile.mp4?v=6",
+      "status": 206,
+      "mime": "video/mp4"
+    },
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-mobile.mp4?v=6",
+      "status": 206,
+      "mime": "video/mp4"
+    }
+  ],
+  "deviceDefaults": [
+    {
+      "name": "iPhone Chromium emulation",
+      "expected": "mobile",
+      "manualSelectionRetained": true,
+      "fullscreen": "Chromium emulated phone native control PASS"
+    },
+    {
+      "name": "Android phone",
+      "expected": "mobile",
+      "manualSelectionRetained": true,
+      "fullscreen": "Chromium emulated phone native control PASS"
+    },
+    {
+      "name": "iPad",
+      "expected": "pc",
+      "manualSelectionRetained": true,
+      "fullscreen": "covered desktop native control"
+    },
+    {
+      "name": "Android tablet",
+      "expected": "pc",
+      "manualSelectionRetained": true,
+      "fullscreen": "covered desktop native control"
+    }
+  ],
+  "r2": [
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-pc.mp4",
+      "size": 21810937,
+      "mime": "video/mp4",
+      "etag": "\"e2ee0192810809662ca40a3b5b48c3eb\"",
+      "lastModified": "Fri, 04 Dec 2026 23:21:43 GMT",
+      "ranges": [
+        {
+          "range": "bytes=0-1023",
+          "status": 206,
+          "contentRange": "bytes 0-1023/21810937"
+        },
+        {
+          "range": "bytes=21809913-21810936",
+          "status": 206,
+          "contentRange": "bytes 21809913-21810936/21810937"
+        }
+      ]
+    },
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-pc.mp4?v=6",
+      "size": 21810937,
+      "mime": "video/mp4",
+      "etag": "\"e2ee0192810809662ca40a3b5b48c3eb\"",
+      "lastModified": "Fri, 04 Dec 2026 23:21:43 GMT",
+      "ranges": [
+        {
+          "range": "bytes=0-1023",
+          "status": 206,
+          "contentRange": "bytes 0-1023/21810937"
+        },
+        {
+          "range": "bytes=21809913-21810936",
+          "status": 206,
+          "contentRange": "bytes 21809913-21810936/21810937"
+        }
+      ]
+    },
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-mobile.mp4",
+      "size": 28805138,
+      "mime": "video/mp4",
+      "etag": "\"daf9951412878a99dcd09473d8d53e0b\"",
+      "lastModified": "Fri, 04 Dec 2026 23:21:44 GMT",
+      "ranges": [
+        {
+          "range": "bytes=0-1023",
+          "status": 206,
+          "contentRange": "bytes 0-1023/28805138"
+        },
+        {
+          "range": "bytes=28804114-28805137",
+          "status": 206,
+          "contentRange": "bytes 28804114-28805137/28805138"
+        }
+      ]
+    },
+    {
+      "url": "https://pub-20ae83e09e324873be7bff4d861f23b0.r2.dev/operation-guide-mobile.mp4?v=6",
+      "size": 28805138,
+      "mime": "video/mp4",
+      "etag": "\"daf9951412878a99dcd09473d8d53e0b\"",
+      "lastModified": "Fri, 04 Dec 2026 23:21:44 GMT",
+      "ranges": [
+        {
+          "range": "bytes=0-1023",
+          "status": 206,
+          "contentRange": "bytes 0-1023/28805138"
+        },
+        {
+          "range": "bytes=28804114-28805137",
+          "status": 206,
+          "contentRange": "bytes 28804114-28805137/28805138"
+        }
+      ]
+    }
+  ],
+  "deviceDefault": {
+    "desktop": "pc",
+    "phone": "mobile",
+    "manualChoiceRetained": true,
+    "landscapeRetained": true
+  }
+}

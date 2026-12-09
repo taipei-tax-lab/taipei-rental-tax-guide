@@ -1,0 +1,484 @@
+{
+  "base": "https://rental-tax-guide-test.pages.dev/",
+  "at": "2026-12-09T15:39:37.405Z",
+  "browser": "Chromium emulation; not physical devices",
+  "widths": [
+    {
+      "width": 1440,
+      "boxes": [
+        {
+          "x": 137.015625,
+          "y": 237.375,
+          "width": 299.296875,
+          "height": 134,
+          "top": 237.375,
+          "right": 436.3125,
+          "bottom": 371.375,
+          "left": 137.015625
+        },
+        {
+          "x": 474.34375,
+          "y": 237.375,
+          "width": 299.296875,
+          "height": 134,
+          "top": 237.375,
+          "right": 773.640625,
+          "bottom": 371.375,
+          "left": 474.34375
+        },
+        {
+          "x": 811.671875,
+          "y": 237.375,
+          "width": 299.3125,
+          "height": 134,
+          "top": 237.375,
+          "right": 1110.984375,
+          "bottom": 371.375,
+          "left": 811.671875
+        },
+        {
+          "x": 137.015625,
+          "y": 383.375,
+          "width": 299.296875,
+          "height": 134,
+          "top": 383.375,
+          "right": 436.3125,
+          "bottom": 517.375,
+          "left": 137.015625
+        },
+        {
+          "x": 474.34375,
+          "y": 383.375,
+          "width": 299.296875,
+          "height": 134,
+          "top": 383.375,
+          "right": 773.640625,
+          "bottom": 517.375,
+          "left": 474.34375
+        },
+        {
+          "x": 811.671875,
+          "y": 383.375,
+          "width": 299.3125,
+          "height": 134,
+          "top": 383.375,
+          "right": 1110.984375,
+          "bottom": 517.375,
+          "left": 811.671875
+        }
+      ],
+      "baselineMatch": false,
+      "sevenKeyboardControls": true,
+      "focusVisible": true,
+      "noOverflow": true,
+      "historyAndReload": true,
+      "exactLinks": true,
+      "mockMappings": true,
+      "noGtagNavigation": true
+    },
+    {
+      "width": 768,
+      "boxes": [
+        {
+          "x": 28,
+          "y": 297.640625,
+          "width": 350,
+          "height": 106,
+          "top": 297.640625,
+          "right": 378,
+          "bottom": 403.640625,
+          "left": 28
+        },
+        {
+          "x": 390,
+          "y": 297.640625,
+          "width": 350,
+          "height": 106,
+          "top": 297.640625,
+          "right": 740,
+          "bottom": 403.640625,
+          "left": 390
+        },
+        {
+          "x": 28,
+          "y": 415.640625,
+          "width": 350,
+          "height": 106,
+          "top": 415.640625,
+          "right": 378,
+          "bottom": 521.640625,
+          "left": 28
+        },
+        {
+          "x": 390,
+          "y": 415.640625,
+          "width": 350,
+          "height": 106,
+          "top": 415.640625,
+          "right": 740,
+          "bottom": 521.640625,
+          "left": 390
+        },
+        {
+          "x": 28,
+          "y": 533.640625,
+          "width": 350,
+          "height": 106,
+          "top": 533.640625,
+          "right": 378,
+          "bottom": 639.640625,
+          "left": 28
+        },
+        {
+          "x": 390,
+          "y": 533.640625,
+          "width": 350,
+          "height": 106,
+          "top": 533.640625,
+          "right": 740,
+          "bottom": 639.640625,
+          "left": 390
+        }
+      ],
+      "baselineMatch": false,
+      "sevenKeyboardControls": true,
+      "focusVisible": true,
+      "noOverflow": true,
+      "historyAndReload": true,
+      "exactLinks": true,
+      "mockMappings": true,
+      "noGtagNavigation": true
+    },
+    {
+      "width": 390,
+      "boxes": [
+        {
+          "x": 20,
+          "y": 381.828125,
+          "width": 169,
+          "height": 149.5625,
+          "top": 381.828125,
+          "right": 189,
+          "bottom": 531.390625,
+          "left": 20
+        },
+        {
+          "x": 201,
+          "y": 381.828125,
+          "width": 169,
+          "height": 149.5625,
+          "top": 381.828125,
+          "right": 370,
+          "bottom": 531.390625,
+          "left": 201
+        },
+        {
+          "x": 20,
+          "y": 543.390625,
+          "width": 169,
+          "height": 149.5625,
+          "top": 543.390625,
+          "right": 189,
+          "bottom": 692.953125,
+          "left": 20
+        },
+        {
+          "x": 201,
+          "y": 543.390625,
+          "width": 169,
+          "height": 149.5625,
+          "top": 543.390625,
+          "right": 370,
+          "bottom": 692.953125,
+          "left": 201
+        },
+        {
+          "x": 20,
+          "y": 704.953125,
+          "width": 169,
+          "height": 149.5625,
+          "top": 704.953125,
+          "right": 189,
+          "bottom": 854.515625,
+          "left": 20
+        },
+        {
+          "x": 201,
+          "y": 704.953125,
+          "width": 169,
+          "height": 149.5625,
+          "top": 704.953125,
+          "right": 370,
+          "bottom": 854.515625,
+          "left": 201
+        }
+      ],
+      "baselineMatch": false,
+      "sevenKeyboardControls": true,
+      "focusVisible": true,
+      "noOverflow": true,
+      "historyAndReload": true,
+      "exactLinks": true,
+      "mockMappings": true,
+      "noGtagNavigation": true
+    },
+    {
+      "width": 320,
+      "boxes": [
+        {
+          "x": 16,
+          "y": 381.828125,
+          "width": 288,
+          "height": 124.375,
+          "top": 381.828125,
+          "right": 304,
+          "bottom": 506.203125,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 518.203125,
+          "width": 288,
+          "height": 124.375,
+          "top": 518.203125,
+          "right": 304,
+          "bottom": 642.578125,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 654.578125,
+          "width": 288,
+          "height": 124.375,
+          "top": 654.578125,
+          "right": 304,
+          "bottom": 778.953125,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 790.953125,
+          "width": 288,
+          "height": 124.375,
+          "top": 790.953125,
+          "right": 304,
+          "bottom": 915.328125,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 927.328125,
+          "width": 288,
+          "height": 124.375,
+          "top": 927.328125,
+          "right": 304,
+          "bottom": 1051.703125,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 1063.703125,
+          "width": 288,
+          "height": 124.375,
+          "top": 1063.703125,
+          "right": 304,
+          "bottom": 1188.078125,
+          "left": 16
+        }
+      ],
+      "baselineMatch": false,
+      "sevenKeyboardControls": true,
+      "focusVisible": true,
+      "noOverflow": true,
+      "historyAndReload": true,
+      "exactLinks": true,
+      "mockMappings": true,
+      "noGtagNavigation": true
+    }
+  ],
+  "events": [
+    [
+      "event",
+      "direct_apply_open",
+      {}
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_calculate",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_apply",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_online",
+        "destination_host": "service.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_in_person",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_mail_fax",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "direct_apply_open",
+      {}
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_calculate",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_apply",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_online",
+        "destination_host": "service.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_in_person",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_mail_fax",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "direct_apply_open",
+      {}
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_calculate",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_apply",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_online",
+        "destination_host": "service.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_in_person",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_mail_fax",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "direct_apply_open",
+      {}
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_calculate",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "income_standard_apply",
+        "destination_host": "services.arpa.tpctax.dof.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_online",
+        "destination_host": "service.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_in_person",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ],
+    [
+      "event",
+      "service_entry_click",
+      {
+        "service_id": "direct_apply_mail_fax",
+        "destination_host": "tpctax.gov.taipei"
+      }
+    ]
+  ],
+  "gaRequests": [],
+  "errors": [],
+  "cx": "third-party requests blocked; no real queries"
+}

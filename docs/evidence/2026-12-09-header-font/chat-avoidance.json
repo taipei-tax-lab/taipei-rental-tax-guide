@@ -1,0 +1,563 @@
+{
+  "base": "https://rental-tax-guide-test.pages.dev",
+  "baseline": false,
+  "tlsDiagnostic": false,
+  "vendor": "Google static shell; CX API blocked",
+  "controls": [
+    {
+      "width": 320,
+      "height": 640,
+      "font": 200,
+      "route": "top",
+      "taps": 7,
+      "enters": 7,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": false,
+      "focusTrace": [
+        {
+          "scrollY": 1436,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 1952,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 2468,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 2985,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 3501,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 4338,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 4338,
+          "visible": true,
+          "focused": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "font": 200,
+      "route": "direct-apply",
+      "taps": 10,
+      "enters": 10,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": false,
+      "focusTrace": [
+        {
+          "scrollY": 5428,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 6097,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 6765,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 7977,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 8096,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 9125,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 9244,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 9921,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 10950,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 11958,
+          "visible": true,
+          "focused": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "font": 150,
+      "route": "top",
+      "taps": 7,
+      "enters": 7,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": false,
+      "focusTrace": [
+        {
+          "scrollY": 469,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 702,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 936,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 1169,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 1403,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 1767,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 1767,
+          "visible": true,
+          "focused": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "font": 150,
+      "route": "direct-apply",
+      "taps": 10,
+      "enters": 10,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": false,
+      "focusTrace": [
+        {
+          "scrollY": 2320,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 2699,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 3077,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 3734,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 3734,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 4302,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 4302,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 4689,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 5256,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 5827,
+          "visible": true,
+          "focused": false
+        }
+      ]
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "font": 100,
+      "route": "top",
+      "taps": 7,
+      "enters": 7,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": true,
+      "focusTrace": [
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 17,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 17,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 301,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 470,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 470,
+          "visible": true,
+          "focused": true
+        }
+      ]
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "font": 100,
+      "route": "direct-apply",
+      "taps": 10,
+      "enters": 10,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": true,
+      "focusTrace": [
+        {
+          "scrollY": 860,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 1093,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 1326,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 1708,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 1708,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 2008,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 2008,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 2250,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 2550,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 2882,
+          "visible": true,
+          "focused": true
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "font": 200,
+      "route": "top",
+      "taps": 7,
+      "enters": 7,
+      "focusAtStart": false,
+      "hiddenAtStart": true,
+      "focusAfterScroll": false,
+      "focusTrace": [
+        {
+          "scrollY": 628,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 628,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 1101,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 1101,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 1574,
+          "visible": false,
+          "focused": false
+        },
+        {
+          "scrollY": 1930,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 1930,
+          "visible": true,
+          "focused": false
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "font": 200,
+      "route": "direct-apply",
+      "taps": 10,
+      "enters": 10,
+      "focusAtStart": false,
+      "hiddenAtStart": true,
+      "focusAfterScroll": false,
+      "focusTrace": [
+        {
+          "scrollY": 2442,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 2442,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 2442,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 3469,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 3469,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 3915,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 3915,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 4302,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 4748,
+          "visible": true,
+          "focused": false
+        },
+        {
+          "scrollY": 5291,
+          "visible": true,
+          "focused": false
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "font": 100,
+      "route": "top",
+      "taps": 7,
+      "enters": 7,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": true,
+      "focusTrace": [
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 0,
+          "visible": true,
+          "focused": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "font": 100,
+      "route": "direct-apply",
+      "taps": 10,
+      "enters": 10,
+      "focusAtStart": true,
+      "hiddenAtStart": false,
+      "focusAfterScroll": true,
+      "focusTrace": [
+        {
+          "scrollY": 29,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 29,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 29,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 298,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 298,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 405,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 405,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 544,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 651,
+          "visible": true,
+          "focused": true
+        },
+        {
+          "scrollY": 851,
+          "visible": true,
+          "focused": true
+        }
+      ]
+    }
+  ]
+}

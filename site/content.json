@@ -4,8 +4,7 @@
     "checked": "2026-09-08",
     "official": "https://tpctax.gov.taipei/cp.aspx?n=3A978B4E3ADD88F2",
     "calculator": "https://services.arpa.tpctax.dof.gov.taipei/rentStandard/index.php?content=calculator",
-    "scope": "臺北市出租住宅；房屋稅年期請見各項標示。",
-    "note": "以下為公開資訊整理；實際資格、適用期間與稅額，以主管機關公告及個案核定為準。"
+    "scope": "臺北市出租住宅；房屋稅年期請見各項標示。"
   },
   "plans": [
     {
@@ -100,7 +99,18 @@
           "title": "財政部稅務入口網｜所得稅資訊",
           "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1a2759d765cd4816a66bd1ead732ed5a"
         }
-      ]
+      ],
+      "applicationMode": "自行申報地方稅",
+      "applicationLink": {
+        "label": "前往所得達租金標準申報優惠稅率專區",
+        "href": "https://services.arpa.tpctax.dof.gov.taipei/incomeReachStandard/form.php"
+      },
+      "applicationAction": {
+        "kind": "forms",
+        "label": "前往申辦與書表下載",
+        "href": "https://tpctax.gov.taipei/cp.aspx?n=F1C8047E644BDA72",
+        "note": "此為稅捐處申辦與書表下載總入口，請查找適用書表及辦理方式；不是一般出租方案專屬的線上申請表。"
+      }
     },
     {
       "id": "public",
@@ -206,7 +216,14 @@
           "title": "財政部稅務入口網｜所得稅資訊",
           "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1a2759d765cd4816a66bd1ead732ed5a"
         }
-      ]
+      ],
+      "applicationMode": "地方稅主動辦理・認定洽住宅主管機關",
+      "applicationAction": {
+        "kind": "recognition",
+        "label": "前往申辦與書表下載",
+        "href": "https://tpctax.gov.taipei/cp.aspx?n=F1C8047E644BDA72",
+        "note": "地方稅依都發局造冊資料主動辦理；如需自行申請，先查官方書表與承辦方式。此連結是申辦與書表總入口，不是專用線上認定表。"
+      }
     },
     {
       "id": "social",
@@ -314,7 +331,14 @@
           "title": "財政部稅務入口網｜所得稅資訊",
           "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1a2759d765cd4816a66bd1ead732ed5a"
         }
-      ]
+      ],
+      "applicationMode": "先洽計畫業者・地方稅主動辦理",
+      "applicationAction": {
+        "kind": "forms",
+        "label": "前往申辦與書表下載",
+        "href": "https://tpctax.gov.taipei/cp.aspx?n=F1C8047E644BDA72",
+        "note": "此為稅捐處申辦與書表下載總入口，供查找適用書表及辦理方式；不是加入社會住宅包租代管計畫的線上申請表。加入計畫仍須洽合作業者，地方稅依造冊資料主動辦理。"
+      }
     },
     {
       "id": "personal",
@@ -425,7 +449,14 @@
           "title": "財政部稅務入口網｜所得稅資訊",
           "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1a2759d765cd4816a66bd1ead732ed5a"
         }
-      ]
+      ],
+      "applicationMode": "自行申請地方稅・業者查詢洽內政部",
+      "applicationAction": {
+        "kind": "forms",
+        "label": "前往申辦與書表下載",
+        "href": "https://tpctax.gov.taipei/cp.aspx?n=F1C8047E644BDA72",
+        "note": "查找個人租賃住宅委託包租代管減徵地價稅及房屋稅申請書，依官方管道辦理。此連結是書表總入口，不代表已確認專用線上合併申請。"
+      }
     }
   ],
   "tenants": [
@@ -589,6 +620,41 @@
       "description": "查詢國稅局電話、地址及各分局稽徵所資訊。",
       "href": "https://www.etax.nat.gov.tw/etwmain/tax-info/taxable-goods-or-tobacco-alcohol-deformation-destroy-area/link-and-contact",
       "icon": "phone"
+    }
+  ],
+  "incomeStandardActions": [
+    {
+      "id": "income_standard_calculate",
+      "label": "試算",
+      "href": "https://services.arpa.tpctax.dof.gov.taipei/rentStandard/index.php?content=calculator"
+    },
+    {
+      "id": "income_standard_apply",
+      "label": "申請",
+      "href": "https://services.arpa.tpctax.dof.gov.taipei/incomeReachStandard/form.php"
+    }
+  ],
+  "directApplyActions": [
+    {
+      "id": "direct_apply_online",
+      "label": "線上申請",
+      "note": "前往市府線上申辦服務",
+      "href": "https://service.taipei/case-detail/BX015",
+      "icon": "online"
+    },
+    {
+      "id": "direct_apply_in_person",
+      "label": "親自申請",
+      "note": "查詢各分處及交通資訊",
+      "href": "https://tpctax.gov.taipei/cp.aspx?n=EE558C7C1C627F29",
+      "icon": "building"
+    },
+    {
+      "id": "direct_apply_mail_fax",
+      "label": "郵寄/傳真",
+      "note": "查詢各分處地址及傳真資訊",
+      "href": "https://tpctax.gov.taipei/News_Content.aspx?n=1CDCF9E878CCDB8F&sms=EB055A67C769EB25&s=AAD268A00665CC03",
+      "icon": "mail"
     }
   ]
 }

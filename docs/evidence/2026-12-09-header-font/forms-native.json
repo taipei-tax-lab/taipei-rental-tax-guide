@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "href": "https://pub-76044a38a6644fc4b5c9d71e06f58b81.r2.dev/house-use-change.odt",
+      "status": 200,
+      "download": "browser response"
+    },
+    {
+      "href": "https://pub-76044a38a6644fc4b5c9d71e06f58b81.r2.dev/house-use-change.pdf",
+      "status": 200,
+      "download": "browser response"
+    },
+    {
+      "href": "https://pub-76044a38a6644fc4b5c9d71e06f58b81.r2.dev/rental-tax-reduction.odt",
+      "status": 200,
+      "download": "browser response"
+    },
+    {
+      "href": "https://pub-76044a38a6644fc4b5c9d71e06f58b81.r2.dev/rental-tax-reduction.pdf",
+      "status": 200,
+      "download": "browser response"
+    },
+    {
+      "href": "https://pub-76044a38a6644fc4b5c9d71e06f58b81.r2.dev/house-use-change-example.pdf",
+      "status": 200,
+      "download": "browser response"
+    },
+    {
+      "href": "https://pub-76044a38a6644fc4b5c9d71e06f58b81.r2.dev/rental-tax-reduction-example.pdf",
+      "status": 200,
+      "download": "browser response"
+    }
+  ]
+}
