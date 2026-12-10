@@ -15,7 +15,16 @@
     cx_source_click: {destination_host: 'host'},
     cx_error: {error_code: 'scalar', error_status: 'scalar'},
     direct_apply_open: {},
-    service_entry_click: {service_id: ['income_standard', 'income_standard_calculate', 'income_standard_apply', 'direct_apply_online', 'direct_apply_in_person', 'direct_apply_mail_fax'], destination_host: 'host'}
+    service_entry_click: {service_id: ['income_standard', 'income_standard_calculate', 'income_standard_apply', 'direct_apply_online', 'direct_apply_in_person', 'direct_apply_mail_fax'], destination_host: 'host'},
+    operation_guide_open: {},
+    video_start: {video_version: ['pc', 'mobile']},
+    application_form_click: {
+      form_id: ['house_use_change', 'rental_tax_reduction'],
+      form_type: ['blank', 'example'],
+      file_format: ['pdf', 'odt']
+    },
+    font_size_change: {font_size: [90, 100, 125, 150]},
+    comparison_open: {}
   };
 
   function isAllowed(value, rule) {

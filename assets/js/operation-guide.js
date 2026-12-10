@@ -18,6 +18,16 @@
       });
     });
   }
+  const startedVersions = new Set();
+  videoPanels.forEach(panel => {
+    const version = panel.dataset.videoVersion;
+    const video = panel.querySelector('video');
+    video.addEventListener('playing', () => {
+      if (startedVersions.has(version)) return;
+      startedVersions.add(version);
+      window.RentalAnalytics?.track('video_start', {video_version: version});
+    });
+  });
   function pauseVideos() { videoPanels.forEach(panel => panel.querySelector('video').pause()); }
   function selectVideo() {
     pauseVideos();
