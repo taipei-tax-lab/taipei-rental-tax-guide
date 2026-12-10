@@ -62,3 +62,52 @@ test('entry redesign events accept only the six mappings and preserve historical
  assert.equal(analytics.track('direct_apply_open'),true);
  assert.equal(load(undefined).track('direct_apply_open'),false);
 });
+
+test('new 2026-12-10 events enforce strict parameter schemas and types', () => {
+  const calls = [];
+  const analytics = load((...args) => calls.push(args));
+
+  assert.equal(analytics.track('operation_guide_open', {extra: 'drop'}), true);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.pop())), ['event', 'operation_guide_open', {}]);
+
+  assert.equal(analytics.track('comparison_open', {plan: 'ordinary'}), true);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.pop())), ['event', 'comparison_open', {}]);
+
+  for (const video_version of ['pc', 'mobile']) {
+    assert.equal(analytics.track('video_start', {video_version, currentTime: 12}), true);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.pop())), ['event', 'video_start', {video_version}]);
+  }
+  assert.equal(analytics.track('video_start', {video_version: 'tablet'}), false);
+  assert.equal(analytics.track('video_start', {}), false);
+
+  for (const font_size of [90, 100, 125, 150]) {
+    assert.equal(analytics.track('font_size_change', {font_size, action: 'increase'}), true);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.pop())), ['event', 'font_size_change', {font_size}]);
+  }
+  assert.equal(analytics.track('font_size_change', {font_size: '100'}), false);
+  assert.equal(analytics.track('font_size_change', {font_size: 200}), false);
+
+  const validForms = [
+    {form_id: 'house_use_change', form_type: 'blank', file_format: 'odt'},
+    {form_id: 'house_use_change', form_type: 'blank', file_format: 'pdf'},
+    {form_id: 'house_use_change', form_type: 'example', file_format: 'pdf'},
+    {form_id: 'rental_tax_reduction', form_type: 'blank', file_format: 'odt'},
+    {form_id: 'rental_tax_reduction', form_type: 'blank', file_format: 'pdf'},
+    {form_id: 'rental_tax_reduction', form_type: 'example', file_format: 'pdf'}
+  ];
+  for (const params of validForms) {
+    assert.equal(analytics.track('application_form_click', {...params, url: 'https://example.com'}), true);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.pop())), ['event', 'application_form_click', params]);
+  }
+  assert.equal(analytics.track('application_form_click', {form_id: 'other', form_type: 'blank', file_format: 'pdf'}), false);
+  assert.equal(analytics.track('application_form_click', {form_id: 'house_use_change', form_type: 'filled', file_format: 'pdf'}), false);
+  assert.equal(analytics.track('application_form_click', {form_id: 'house_use_change', form_type: 'blank', file_format: 'docx'}), false);
+  assert.equal(analytics.track('application_form_click', {form_id: 'house_use_change'}), false);
+
+  assert.equal(calls.length, 0);
+  const broken = load(() => { throw new Error('blocked'); });
+  assert.equal(broken.track('operation_guide_open'), false);
+  assert.equal(broken.track('video_start', {video_version: 'pc'}), false);
+  assert.equal(broken.track('font_size_change', {font_size: 125}), false);
+  assert.equal(broken.track('comparison_open'), false);
+});

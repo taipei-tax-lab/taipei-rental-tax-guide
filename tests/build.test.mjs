@@ -42,7 +42,12 @@ test('GA4 loader/config and the frozen V1 event contract are present without GTM
       : /assets\/js\/analytics\.js\?v=\{\{ANALYTICS_VERSION\}\}/);
   }
   const analytics = read('assets/js/analytics.js');
-  const approved = ['audience_select', 'plan_select', 'guide_start', 'guide_complete', 'cx_open', 'cx_query_submit', 'cx_source_click', 'cx_error', 'direct_apply_open', 'service_entry_click'];
+  const approved = [
+    'audience_select', 'plan_select', 'guide_start', 'guide_complete',
+    'cx_open', 'cx_query_submit', 'cx_source_click', 'cx_error',
+    'direct_apply_open', 'service_entry_click',
+    'operation_guide_open', 'video_start', 'application_form_click', 'font_size_change', 'comparison_open'
+  ];
   const declared = [...analytics.matchAll(/^    ([a-z_]+): \{/gm)].map(match => match[1]);
   assert.deepEqual(declared, approved);
   assert.equal((analytics.match(/root\.gtag\('event'/g) || []).length, 1, 'all events pass through the centralized helper');

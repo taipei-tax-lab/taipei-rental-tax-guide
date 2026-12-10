@@ -46,13 +46,13 @@ test('both video sources come from switchable config and retain native player af
   assert.doesNotMatch(read('assets/css/guide-v2.css'), /v2-video-toggle|inset: 0 0 80px/);
 });
 
-function playerFixture(navigator = {userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}) {
+function playerFixture(navigator = {userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, RentalAnalytics) {
   const events = {};
   const controls = ['pc','mobile'].map((value, i) => ({value, checked:i===0, addEventListener(type, fn) { this[type] = fn; }}));
   const videos = controls.map(() => ({paused:false, currentTime:12, playCalls:0, pause() {this.paused=true;}, play() {this.playCalls++;this.paused=false;return Promise.resolve();}, addEventListener(type,fn) {this[type]=fn;}}));
   const panels = controls.map((c,i) => ({dataset:{videoVersion:c.value}, hidden:false, querySelector(selector) {return selector === 'video' ? videos[i] : null;}}));
   const document = {hidden:false, querySelectorAll(selector) {return selector === '[data-video-version]' ? panels : controls;}, addEventListener(type,fn) {events[type]=fn;}};
-  const window = {addEventListener(type,fn) {events[type]=fn;}};
+  const window = {addEventListener(type,fn) {events[type]=fn;}, RentalAnalytics};
   vm.runInNewContext(read('assets/js/operation-guide.js'), {document,window,navigator});
   return {controls,videos,panels,document,window,events};
 }
@@ -150,6 +150,28 @@ test('backgrounding the browser or leaving the document pauses playback', () => 
   assert.ok(f.videos.every(v=>v.paused));
   f.videos[1].paused=false; f.events.pagehide();
   assert.ok(f.videos.every(v=>v.paused));
+});
+
+test('video_start tracks first actual playing event per version without duplicates on resume or switch', () => {
+  const tracked = [];
+  const f = playerFixture(
+    {userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'},
+    {track(name, params) { tracked.push([name, params]); return true; }}
+  );
+  assert.equal(tracked.length, 0);
+  f.controls[0].checked = false; f.controls[1].checked = true; f.controls[1].change();
+  assert.equal(tracked.length, 0);
+
+  f.videos[0].playing();
+  f.videos[0].playing();
+  assert.deepEqual(JSON.parse(JSON.stringify(tracked)), [['video_start', {video_version: 'pc'}]]);
+
+  f.videos[1].playing();
+  f.videos[1].playing();
+  assert.deepEqual(JSON.parse(JSON.stringify(tracked)), [
+    ['video_start', {video_version: 'pc'}],
+    ['video_start', {video_version: 'mobile'}]
+  ]);
 });
 
 test('build accepts future relative video paths and rejects non-HTTPS remote sources', () => {

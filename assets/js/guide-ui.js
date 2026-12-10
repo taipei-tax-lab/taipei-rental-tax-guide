@@ -2,6 +2,7 @@
   'use strict';
   const site = document.querySelector('.v2-site');
   if (!site || !window.RentalGuideRules) return;
+  const analytics = window.RentalAnalytics;
   const fontControls = site.querySelector('.v2-font-controls');
   if (fontControls) {
     const sizes = [90, 100, 125, 150];
@@ -22,9 +23,12 @@
     for (const button of buttons) button.addEventListener('click', () => {
       if (button.getAttribute('aria-disabled') === 'true') return;
       const step = Number(button.dataset.fontStep);
-      level = step ? level + step : 1;
+      const nextLevel = step ? level + step : 1;
+      if (nextLevel < 0 || nextLevel >= sizes.length || nextLevel === level) return;
+      level = nextLevel;
       renderFontSize();
       try { localStorage.setItem(key, String(sizes[level])); } catch { /* Session still works. */ }
+      analytics?.track('font_size_change', {font_size: sizes[level]});
     });
     renderFontSize();
     fontControls.hidden = false;
@@ -43,7 +47,6 @@
   let returningPlan = null;
   let guideStarted = false;
   let guideCompleted = false;
-  const analytics = window.RentalAnalytics;
   const desktop = window.matchMedia('(min-width: 1101px)');
   const planPages = pages.filter(page => page.dataset.page.startsWith('plan-'));
   const slots = new Map(planPages.map(page => {
@@ -287,9 +290,19 @@
       const host = analytics?.destinationHost(serviceEntry.href);
       if (host) analytics.track('service_entry_click', {service_id: serviceEntry.dataset.serviceEntry, destination_host: host});
     }
+    const formLink = event.target.closest('a[data-form][data-form-type][data-file-format]');
+    if (formLink) {
+      analytics?.track('application_form_click', {
+        form_id: formLink.dataset.form,
+        form_type: formLink.dataset.formType,
+        file_format: formLink.dataset.fileFormat
+      });
+    }
     if (event.target.closest('.v2-audience [data-entry-page="direct-apply"]')) analytics?.track('direct_apply_open');
+    if (event.target.closest('.v2-audience [data-entry-page="operation-guide"]')) analytics?.track('operation_guide_open');
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (link.getAttribute('href') === '#comparison') analytics?.track('comparison_open');
     if (link.matches('[data-audience], [data-entry-page]')) {
       // Shared entry controls switch lower content without native anchor scrolling first.
       event.preventDefault();

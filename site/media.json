@@ -12,6 +12,7 @@
       "title": "書表下載",
       "forms": [
         {
+          "id": "house_use_change",
           "title": "房屋使用情形變更申報書",
           "files": [
             {
@@ -25,6 +26,7 @@
           ]
         },
         {
+          "id": "rental_tax_reduction",
           "title": "臺北市個人租賃住宅委託包租代管減徵地價稅及房屋稅申請書（含終止或委託）",
           "files": [
             {
@@ -43,6 +45,7 @@
       "title": "填寫範例",
       "forms": [
         {
+          "id": "house_use_change",
           "title": "房屋使用情形變更申報書",
           "files": [
             {
@@ -52,6 +55,7 @@
           ]
         },
         {
+          "id": "rental_tax_reduction",
           "title": "臺北市個人租賃住宅委託包租代管減徵地價稅及房屋稅申請書（含終止或委託）",
           "files": [
             {
