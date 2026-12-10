@@ -4,6 +4,7 @@
 
 | 日期 | 歷程／證據 |
 | --- | --- |
+| 12/10 | GA4 使用成效追蹤補強：於 `feat/direct-apply-operation-guide-20261031` 新增 `operation_guide_open`、`video_start`、`application_form_click`、`font_size_change`、`comparison_open` 五項事件，保留既有 10 項事件與 `G-S891SFSMBH`；80/80 單元與 DOM 測試、`build --check`、`performance-budget` 與 `git diff --check` 通過；Cloudflare 測試站逐位元一致且維持 0 GA4 請求隔離；透過公務帳號 `ct-2306@tpctax.gov.taipei` 於 `G-S891SFSMBH` 管理端新增並複查五項事件範圍自訂維度（`video_version`、`form_id`、`form_type`、`file_format`、`font_size`）。 |
 | 09/08–09/17 | V2 改版由原 Next 靜態快照轉成零相依可重建網站，保留四方案及服務；PR #2、#3 等見 [V2 紀錄](v2-development.md)、[9/17 handoff](handoff/2026-09-17_出租房屋租稅優惠專區_HANDOFF.md)。 |
 | 09/24 | 財產稅科核定文字／資源修正，PR [#8](https://github.com/taipei-tax-lab/taipei-rental-tax-guide/pull/8) 合併；[原 Task](../TASK_2026-09-24_PROPERTY_TAX_REVIEW.md)。 |
 | 09/27 | 正式 CX Phase 5A、發布維護、快速導引層級及 Messenger 多站配置；PR #9–#12 已合併。[Phase 5A](../TASK_2026-09-27_PHASE5A_CX_RELEASE_GATE.md)、[維護](../TASK_2026-09-27_POST_RELEASE_MAINTENANCE.md)、[UX](../TASK_2026-09-27_IMPECCABLE_UX_AUDIT.md)、[多站](../TASK_2026-09-27_MESSENGER_MULTISITE_CONFIG.md)。`experiment/impeccable-free-design` 是獨立設計實驗，非待合併功能。 |

@@ -31,10 +31,14 @@
 
 ### GA4 管理端自訂維度（事件範圍 Event scope）
 
-| 維度顯示名稱 | 範圍 | 事件參數 |
-| --- | --- | --- |
-| 操作影片版本 | 事件 | `video_version` |
-| 申請書表名稱 | 事件 | `form_id` |
-| 申請書表類型 | 事件 | `form_type` |
-| 申請書表格式 | 事件 | `file_format` |
-| 網頁字級大小 | 事件 | `font_size` |
+已於 2026-12-10 透過公務帳號 `ct-2306@tpctax.gov.taipei` 登入 GA4 管理端核對資源（Account `410465290`／Property `557079318`／網頁串流 `15940914444`，Measurement ID `G-S891SFSMBH`，串流網址 `https://services.arpa.tpctax.dof.gov.taipei`），原有 10 項事件範圍自訂維度均維持原狀，並新增以下 5 項（重整頁面複查已保存，總數 15 項）：
+
+| 維度顯示名稱 | 範圍 | 事件參數 | 狀態（2026-12-10） |
+| --- | --- | --- | --- |
+| 操作影片版本 | 事件 | `video_version` | 新增成功 |
+| 申請書表名稱 | 事件 | `form_id` | 新增成功 |
+| 申請書表類型 | 事件 | `form_type` | 新增成功 |
+| 申請書表格式 | 事件 | `file_format` | 新增成功 |
+| 網頁字級大小 | 事件 | `font_size` | 新增成功 |
+
+Cloudflare 測試站（`https://rental-tax-guide-test.pages.dev/`）持續於建置期移除 `gtag.js` 與 `G-S891SFSMBH` 設定，實測不發送任何 GA4 請求；正式 GA4 實際收件驗證留待合併 `main` 並部署至機關正式站後進行。
