@@ -4,7 +4,7 @@
 
 | 日期 | 歷程／證據 |
 | --- | --- |
-| 12/10 | GA4 使用成效追蹤補強：於 `feat/direct-apply-operation-guide-20261031` 新增 `operation_guide_open`、`video_start`、`application_form_click`、`font_size_change`、`comparison_open` 五項事件，保留既有 10 項事件與 `G-S891SFSMBH`；80/80 單元與 DOM 測試、`build --check`、`performance-budget` 與 `git diff --check` 通過；Cloudflare 測試站逐位元一致且維持 0 GA4 請求隔離；透過公務帳號 `ct-2306@tpctax.gov.taipei` 於 `G-S891SFSMBH` 管理端新增並複查五項事件範圍自訂維度（`video_version`、`form_id`、`form_type`、`file_format`、`font_size`）。 |
+| 12/10 | GA4 使用成效追蹤補強：於 `feat/direct-apply-operation-guide-20261031` 新增 `operation_guide_open`、`video_start`、`application_form_click`、`font_size_change`、`comparison_open` 五項事件，保留既有 10 項事件與 `G-S891SFSMBH`；80/80 單元與 DOM 測試、`build --check`、`performance-budget` 與 `git diff --check` 通過；Cloudflare 測試站逐位元一致且維持 0 GA4 請求隔離；透過公務帳號 於 `G-S891SFSMBH` 管理端新增並複查五項事件範圍自訂維度（`video_version`、`form_id`、`form_type`、`file_format`、`font_size`）。 |
 | 09/08–09/17 | V2 改版由原 Next 靜態快照轉成零相依可重建網站，保留四方案及服務；PR #2、#3 等見 [V2 紀錄](v2-development.md)、[9/17 handoff](handoff/2026-09-17_出租房屋租稅優惠專區_HANDOFF.md)。 |
 | 09/24 | 財產稅科核定文字／資源修正，PR [#8](https://github.com/taipei-tax-lab/taipei-rental-tax-guide/pull/8) 合併；[原 Task](../TASK_2026-09-24_PROPERTY_TAX_REVIEW.md)。 |
 | 09/27 | 正式 CX Phase 5A、發布維護、快速導引層級及 Messenger 多站配置；PR #9–#12 已合併。[Phase 5A](../TASK_2026-09-27_PHASE5A_CX_RELEASE_GATE.md)、[維護](../TASK_2026-09-27_POST_RELEASE_MAINTENANCE.md)、[UX](../TASK_2026-09-27_IMPECCABLE_UX_AUDIT.md)、[多站](../TASK_2026-09-27_MESSENGER_MULTISITE_CONFIG.md)。`experiment/impeccable-free-design` 是獨立設計實驗，非待合併功能。 |
@@ -146,3 +146,7 @@ Claude 以 `2f353736c6307db4a634d3a3af2219c9f14806db` 審查，未發現 P0/P1�
 ## 2026-12-10 V7
 
 2026-12-10：依使用者授權整合 V7 並準備合併 main。錄製基準 258dbf3；R2 原檔名，PC 40,343,492 bytes／185.1 秒／1920×1080，手機 67,313,100 bytes／209.2 秒／1080×1920，API 已讀回 MP4 metadata。影片網址改 ?v=7，首頁副標題改「觀看使用教學」，同步更新測試。以現有生成器渲染邏輯重建，基準逐字一致，僅四處影片 URL 與一處文案改變；未改播放器、R2、CX、GA4。完整 Node／實際播放及公開 Range 尚待驗證；前輪 75 項通過為歷史證據。使用者已授權部署後合併；保留功能分支及機關正式交付待辦。
+
+## 2026-12-10 GA4 審查與正式交付核定
+
+GPT 核對 `deacf51` 的五項事件差異、80/80 歷史當輪測試紀錄及 Cloudflare canonical deployment 成功；未獨立重跑全部測試或登入 GA4。使用者核准合併 main 及後續 AGY 打包，正式站部署仍由資訊室處理。現行文件移除不必要帳號電子郵件及管理端資源識別碼，保留 Measurement ID 與自訂維度驗收結果。僅文件變更，不重寫 Git 歷史。合併及部署結果以實際 PR、Git refs 與平台紀錄為準。

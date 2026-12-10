@@ -1,13 +1,13 @@
 # PROJECT_STATE — 現行狀態
 
-核對日期 2026-12-10（Asia/Taipei）。狀態 **GA4 追蹤補強實作、測試站部署與管理端自訂維度完成，待審查及合併 main**。
+核對日期 2026-12-10（Asia/Taipei）。狀態 **GA4 追蹤補強實作、測試站部署與管理端自訂維度完成，GPT 審查通過，使用者核准合併 main**。
 
 - 2026-12-10（GA4 使用成效追蹤補強）：在指定功能分支 `feat/direct-apply-operation-guide-20261031` 完成五項新增 GA4 事件（`operation_guide_open`、`video_start`、`application_form_click`、`font_size_change`、`comparison_open`），沿用既有 `assets/js/analytics.js` 白名單架構與 `G-S891SFSMBH`，保留既有 10 項事件與 V7 播放器全部功能。書表改以 `site/media.json` 固定 `id` 搭配 `scripts/build.mjs` 生成 `data-form`／`data-form-type`／`data-file-format`，不依賴畫面文字或 R2 網址。
 - 本機驗證：`npm run build`、`node scripts/build.mjs --check`、`node --test tests/*.test.mjs`（80/80 通過）、`node scripts/performance-budget.mjs`、`git diff --check` 全數通過；另於本機預覽（`http://127.0.0.1:4173/`）以瀏覽器實測 UI 流程與 0 console/page error，並以 Node VM DOM 測試驗證五項事件觸發、防重複與 `gtag` 缺漏／拋錯容錯。
 - Cloudflare 測試站（`https://rental-tax-guide-test.pages.dev/`）：已由 `feat/direct-apply-operation-guide-20261031` 自動部署，線上 `index.html`、`analytics.js`、`guide-ui.js`、`operation-guide.js` 與 `dist-pages-test` 逐位元一致，實測 0 筆 GA4/GTM 網路請求。
-- GA4 管理端：已由使用者登入公務帳號 `ct-2306@tpctax.gov.taipei` 核對資源（Account `410465290`／Property `557079318`／串流 `15940914444`，Measurement ID `G-S891SFSMBH`），保留原有 10 項維度，並完成新增 5 項事件範圍自訂維度（`video_version`、`form_id`、`form_type`、`file_format`、`font_size`），重整複查皆已儲存。
+- GA4 管理端：已由使用者登入公務帳號 核對資源（Measurement ID `G-S891SFSMBH`），保留原有 10 項維度，並完成新增 5 項事件範圍自訂維度（`video_version`、`form_id`、`form_type`、`file_format`、`font_size`），重整複查皆已儲存。
 - 尚未實際驗證事項：正式 GA4 實際收件（需合併 `main` 並部署至機關正式站後方可驗證，不從測試站製造正式統計資料）；實體 iPhone／Android／LINE 播放與資訊室正式交付包製作留待核定合併後辦理。
-- 前輪 V7 整合與主線合併基準：`main` 目前為 `0ee5418df312dac067701837dbd848b4c7725b61`（PR #19 合併 V7 前版功能），本輪沿用功能分支 `feat/direct-apply-operation-guide-20261031` 接續開發，未合併 `main`。
+- 前輪 V7 整合與主線合併基準：`main` 目前為 `0ee5418df312dac067701837dbd848b4c7725b61`（PR #19 合併 V7 前版功能），本輪沿用功能分支 `feat/direct-apply-operation-guide-20261031` 接續開發；使用者已核准合併，實際發布版本以 Git ref 及 PR 結果為準。
 
 ## 前輪紀錄
 

@@ -31,7 +31,7 @@
 
 ### GA4 管理端自訂維度（事件範圍 Event scope）
 
-已於 2026-12-10 透過公務帳號 `ct-2306@tpctax.gov.taipei` 登入 GA4 管理端核對資源（Account `410465290`／Property `557079318`／網頁串流 `15940914444`，Measurement ID `G-S891SFSMBH`，串流網址 `https://services.arpa.tpctax.dof.gov.taipei`），原有 10 項事件範圍自訂維度均維持原狀，並新增以下 5 項（重整頁面複查已保存，總數 15 項）：
+已於 2026-12-10 透過公務帳號 登入 GA4 管理端核對資源（Measurement ID `G-S891SFSMBH`，串流網址 `https://services.arpa.tpctax.dof.gov.taipei`），原有 10 項事件範圍自訂維度均維持原狀，並新增以下 5 項（重整頁面複查已保存，總數 15 項）：
 
 | 維度顯示名稱 | 範圍 | 事件參數 | 狀態（2026-12-10） |
 | --- | --- | --- | --- |
